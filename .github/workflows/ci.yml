@@ -22,33 +22,28 @@ jobs:
       pull-requests: write
       statuses: write
       issues: write
-  # This needs to run on vagrant due to the fact these nodes reboot during their
-  # runs
+
   integration:
     needs: lint-unit
-    runs-on: macos-latest
-    strategy:
-      matrix:
-        os:
-          - "windows-2019"
-        suite:
-          - "default"
-          # - "client"
-          # - "install"
-          # - "server2016"
-          # - "server2017"
-          # - "server2019"
-      fail-fast: false
-
+    runs-on: windows-latest
+    permissions:
+      contents: read
     steps:
-      - name: Check out code
+      - name: Check out cookbook
         uses: actions/checkout@v7
-      - name: Install Chef
-        uses: actionshub/chef-install@6.0.0
-      - name: test-kitchen
-        uses: actionshub/test-kitchen@3.0.0
-        env:
-          CHEF_LICENSE: accept-no-persist
         with:
-          suite: ${{ matrix.suite }}
-          os: ${{ matrix.os }}
+          path: cookbooks/sql_server
+          persist-credentials: false
+      - name: Install Cinc Workstation
+        uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.3
+      - name: Install and configure SQL Server Express
+        shell: pwsh
+        env:
+          SQL_SERVER_TEST_SKIP_REBOOT: 'true'
+        run: |
+          Copy-Item cookbooks/sql_server/test/cookbooks/test cookbooks/test -Recurse
+          cinc-client -z -o 'recipe[test::default]' --chef-license accept-no-persist
+      - name: Verify SQL Server 2022
+        shell: pwsh
+        run: |
+          cinc-auditor exec cookbooks/sql_server/test/integration/server_install --controls server --input version=2022
