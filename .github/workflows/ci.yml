@@ -14,7 +14,7 @@ jobs:
   lint-unit:
     uses: sous-chefs/.github/.github/workflows/lint-unit.yml@v9.0.3
     with:
-      platform: windows-latest
+      platform: ubuntu-latest
       gems: rake
     permissions:
       actions: write
@@ -23,8 +23,36 @@ jobs:
       statuses: write
       issues: write
 
+  windows-rspec:
+    name: runner / RSpec windows-latest
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out cookbook
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare ChefSpec dependencies
+        shell: bash
+        run: |
+          cat > Gemfile <<'GEMS'
+          source 'https://rubygems.org'
+          gem 'chefspec', '>= 9.3.7'
+          gem 'fauxhai-chef'
+          gem 'rspec-its'
+          gem 'rake'
+          GEMS
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - name: Run Windows specs
+        run: bundle exec rspec
+
   integration:
-    needs: lint-unit
+    needs: [lint-unit, windows-rspec]
     runs-on: windows-latest
     permissions:
       contents: read
