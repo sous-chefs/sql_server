@@ -5,6 +5,13 @@ This file is used to list changes made in each version of the sql_server cookboo
 Standardise files with files in sous-chefs/repo-management
 Standardise files with files in sous-chefs/repo-management
 
+## [8.0.8](https://github.com/sous-chefs/sql_server/compare/v8.0.7...v8.0.8) (2026-12-21)
+
+
+### Bug Fixes
+
+* download verified SQL Server 2022 Express installation media ([8e3ea6c](https://github.com/sous-chefs/sql_server/commit/8e3ea6c75cc315c5c8c44785743964cac2f2a001))
+
 ## [8.0.7](https://github.com/sous-chefs/sql_server/compare/v8.0.6...v8.0.7) (2026-01-14)
 
 
