@@ -81,7 +81,7 @@ describe SqlServer::Helper do
       end
 
       it 'returns URL for version 2022' do
-        expect(described_class.sql_server_url('2022', true)).to include('SQL2022-SSEI-Expr.exe')
+        expect(described_class.sql_server_url('2022', true)).to include('SQLEXPR_x64_ENU.exe')
       end
 
       it 'returns nil for version 2025 (URL not yet available)' do
@@ -139,7 +139,7 @@ describe SqlServer::Helper do
       end
 
       it 'returns checksum for version 2022' do
-        expect(described_class.sql_server_checksum('2022', true)).to eq('36e0ec2ac3dd60f496c99ce44722c629209ea7302a2ce9cbfd1e42a73510d7b6')
+        expect(described_class.sql_server_checksum('2022', true)).to eq('2e61c8bbde6021f9026c54ad9db4bbb1227e68761d4c00a6a50a2c70fe7afe05')
       end
 
       it 'returns nil for version 2025 (checksum not yet available)' do
