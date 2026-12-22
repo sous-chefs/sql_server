@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   lint-unit:
-    uses: sous-chefs/.github/.github/workflows/lint-unit.yml@v9.0.3
+    uses: sous-chefs/.github/.github/workflows/lint-unit.yml@v9.0.4
     with:
       platform: ubuntu-latest
       gems: rake
@@ -63,7 +63,7 @@ jobs:
           path: cookbooks/sql_server
           persist-credentials: false
       - name: Install Cinc Workstation
-        uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.3
+        uses: sous-chefs/.github/.github/actions/install-workstation@v9.0.4
       - name: Install and configure SQL Server Express
         shell: pwsh
         env:
